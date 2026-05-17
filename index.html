@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thinking of Great Reasons</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Persuasive Writing</p>
+        <h1>Thinking of Great Reasons</h1>
+        <p class="header-subtitle">to support your persuasive text</p>
+      </div>
+      <p id="saveStatus" class="save-status" role="status" aria-live="polite">Ready to write</p>
+    </header>
+
+    <main class="app-shell">
+      <section class="planner" aria-labelledby="plannerTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2 id="plannerTitle">Opinion</h2>
+          <p class="section-hint">Start with the same planning questions from your worksheet.</p>
+        </div>
+
+        <div class="visual-panel">
+          <img
+            src="images/tewksbury-bob.png"
+            alt="Student writing a letter with a thought bubble that says, I have a great idea to share."
+          />
+        </div>
+
+        <div class="field-grid">
+          <label>
+            My name
+            <input id="studentName" type="text" autocomplete="name" placeholder="Type your name" />
+          </label>
+          <label>
+            Who am I writing to?
+            <select id="audience">
+              <option value="">Choose a person</option>
+              <option value="Friend">Friend</option>
+              <option value="Teacher">Teacher</option>
+              <option value="Principal">Principal</option>
+              <option value="Mom">Mom</option>
+              <option value="Dad">Dad</option>
+              <option value="Mayor">Mayor</option>
+              <option value="other">Someone else</option>
+            </select>
+          </label>
+          <label id="customAudienceLabel" class="custom-audience" hidden>
+            Person's name
+            <input id="customAudience" type="text" placeholder="Type who will read it" />
+          </label>
+          <label>
+            What am I writing about?
+            <input id="topic" type="text" placeholder="Example: a class pet" />
+          </label>
+          <label class="field-wide">
+            My opinion
+            <input id="opinion" type="text" placeholder="Example: Our class should have a pet." />
+          </label>
+        </div>
+      </section>
+
+      <section class="reason-lab" aria-labelledby="reasonsTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Step 2</p>
+          <h2 id="reasonsTitle">Reasons and Explanation</h2>
+          <p class="section-hint">
+            Do any of these reasons fit your topic? Pick YES or NO. If you pick YES, write your thinking below.
+          </p>
+        </div>
+        <div id="reasonCards" class="reason-grid"></div>
+      </section>
+
+      <aside class="coach-panel" aria-labelledby="coachTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Step 3</p>
+          <h2 id="coachTitle">Build Your Writing</h2>
+        </div>
+
+        <div class="starter-bank" aria-label="Sentence starters">
+          <button class="starter-button" type="button" data-starter="I think">I think</button>
+          <button class="starter-button" type="button" data-starter="One reason is">One reason is</button>
+          <button class="starter-button" type="button" data-starter="For example">For example</button>
+          <button class="starter-button" type="button" data-starter="Another reason is">Another reason is</button>
+          <button class="starter-button" type="button" data-starter="Please consider">Please consider</button>
+        </div>
+
+        <label>
+          My persuasive paragraph
+          <textarea id="draft" rows="12" placeholder="Your paragraph will appear here. You can change it anytime."></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="buildDraftButton" class="button button-primary" type="button">Build Paragraph</button>
+          <button id="letterButton" class="button button-primary" type="button">Make Letter</button>
+          <button id="copyButton" class="button" type="button">Copy</button>
+          <button id="clearButton" class="button button-quiet" type="button">Clear</button>
+        </div>
+        <p id="actionStatus" class="action-status" role="status" aria-live="polite"></p>
+      </aside>
+    </main>
+
+    <section id="letterExport" class="letter-export" aria-labelledby="letterTitle" hidden>
+      <div class="letter-toolbar">
+        <div>
+          <p class="eyebrow">Ready to Share</p>
+          <h2 id="letterTitle">Printable Letter</h2>
+        </div>
+        <div class="actions">
+          <button id="printLetterButton" class="button button-primary" type="button">Print Letter</button>
+          <button id="hideLetterButton" class="button" type="button">Hide Letter</button>
+        </div>
+      </div>
+
+      <article id="letterPage" class="letter-page" aria-label="Styled persuasive letter">
+        <div class="letter-decoration" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="letter-paper">
+          <header class="letter-head">
+            <div>
+              <p class="letter-kicker">Persuasive Letter</p>
+              <h2 id="letterTopic">My Opinion</h2>
+            </div>
+            <p id="letterDate" class="letter-date"></p>
+          </header>
+          <p id="letterGreeting" class="letter-greeting">Dear Reader,</p>
+          <div id="letterBody" class="letter-body"></div>
+          <footer class="letter-signoff">
+            <p>Sincerely,</p>
+            <div class="signature-line"></div>
+            <p id="letterStudent" class="letter-student">Student Writer</p>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+    <template id="reasonCardTemplate">
+      <article class="reason-card">
+        <div class="reason-card__top">
+          <div class="reason-icon" aria-hidden="true"></div>
+          <h3></h3>
+        </div>
+        <p class="reason-question"></p>
+        <p class="reason-hint"></p>
+        <div class="toggle-group" role="group" aria-label="Choose yes or no">
+          <button class="toggle-button" type="button" data-value="yes">Yes</button>
+          <button class="toggle-button" type="button" data-value="no">No</button>
+        </div>
+        <label>
+          Explain your thinking
+          <textarea rows="3" placeholder="Write why this reason does or does not fit."></textarea>
+        </label>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
